@@ -158,6 +158,9 @@ namespace Fiscalapi.Models
         public string TaxCode { get; set; }
         public string TaxTypeCode { get; set; }
         public decimal TaxRate { get; set; }
+
+        /// <summary>Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula.</summary>
+        public decimal? Base { get; set; }
         public string TaxFlagCode { get; set; }
     }
 
