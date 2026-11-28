@@ -2,6 +2,12 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.479] - 2026-11-27
+
+### Agregado
+
+- `Base` (`decimal?`, opcional) en `InvoiceItemTax` (impuesto del concepto de factura) y en `TicketItemTax` (impuesto del concepto de ticket), para IEPS por cuota (unidades). Obligatoria cuando `TaxTypeCode` es `Cuota`; con `Tasa` o `Exento` FiscalAPI calcula la base y el valor no se usa. Sin asignar no se envía.
+
 ## [4.0.475] - 2026-11-12
 
 ### Agregado

@@ -143,6 +143,9 @@ namespace Fiscalapi.Models
         /// <summary>Tasa o cuota, por ejemplo 0.160000m. Se envía tal cual, sin redondear.</summary>
         public decimal TaxRate { get; set; }
 
+        /// <summary>Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula.</summary>
+        public decimal? Base { get; set; }
+
         /// <summary>T (traslado) o R (retención).</summary>
         public string TaxFlagCode { get; set; }
     }
