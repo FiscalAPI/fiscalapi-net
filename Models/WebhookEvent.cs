@@ -41,7 +41,8 @@ namespace Fiscalapi.Models
         /// <summary>
         /// Estado al que llegó el recurso, con los códigos públicos de la API v4 (factura <c>V</c>, <c>C</c>, <c>X</c>;
         /// solicitud de descarga <c>1</c>, <c>2</c>, <c>3</c>, <c>-1</c>; regla de descarga <c>1</c>..<c>4</c>, <c>-1</c>);
-        /// null si el tipo de evento no lo lleva.
+        /// null si el tipo de evento no lo lleva. En <c>credit_balance.*</c> es el nivel del saldo: <c>normal</c>,
+        /// <c>low</c>, <c>critical</c> o <c>depleted</c>.
         /// </summary>
         public string Status { get; set; }
 
@@ -50,6 +51,9 @@ namespace Fiscalapi.Models
 
         /// <summary>Por qué no procedió la cancelación en <see cref="WebhookEventTypes.InvoiceCancellationRejected"/>; null en los demás eventos.</summary>
         public string Reason { get; set; }
+
+        /// <summary>Código del tipo de crédito (<c>stamp</c>, <c>validation</c>, <c>ticket</c>) en los eventos <c>credit_balance.*</c>; null en los demás.</summary>
+        public string CreditType { get; set; }
     }
 
     /// <summary>El recurso al que se refiere un <see cref="WebhookEvent"/>.</summary>
@@ -59,7 +63,7 @@ namespace Fiscalapi.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// Tipo de recurso: <c>invoice</c>, <c>download_request</c>, <c>download_rule</c> o <c>webhook</c> (el de
+        /// Tipo de recurso: <c>invoice</c>, <c>download_request</c>, <c>download_rule</c>, <c>person</c> o <c>webhook</c> (el de
         /// <see cref="WebhookEventTypes.WebhookTest"/>); el conjunto puede crecer.
         /// </summary>
         public string Type { get; set; }
@@ -104,5 +108,14 @@ namespace Fiscalapi.Models
         /// <c>webhook</c>, <c>Url</c> <c>/api/v4/webhooks/{id}</c>), sin persona ni estados.
         /// </summary>
         public const string WebhookTest = "webhook.test";
+
+        /// <summary>El saldo de un tipo de crédito bajó al nivel <c>low</c>; el tipo está en <see cref="WebhookEventData.CreditType"/>.</summary>
+        public const string CreditBalanceLow = "credit_balance.low";
+
+        /// <summary>El saldo de un tipo de crédito llegó al nivel <c>critical</c>; el tipo está en <see cref="WebhookEventData.CreditType"/>.</summary>
+        public const string CreditBalanceCritical = "credit_balance.critical";
+
+        /// <summary>El saldo de un tipo de crédito se agotó (<c>depleted</c>); el tipo está en <see cref="WebhookEventData.CreditType"/>.</summary>
+        public const string CreditBalanceDepleted = "credit_balance.depleted";
     }
 }
