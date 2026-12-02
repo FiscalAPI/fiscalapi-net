@@ -21,19 +21,24 @@ public class WebhookBackInteropTests
 
     // Los sobres de WebhookEnvelopeTests de fapi-back, con ids fijos.
     private const string CanceledInvoiceBody =
-        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"invoice.canceled","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"9f8e7d6c-0000-4000-8000-0000000000a1","type":"invoice","url":"/api/v4/invoices/9f8e7d6c-0000-4000-8000-0000000000a1"},"status":"X","previousStatus":"C","reason":null}}""";
+        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"invoice.canceled","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"9f8e7d6c-0000-4000-8000-0000000000a1","type":"invoice","url":"/api/v4/invoices/9f8e7d6c-0000-4000-8000-0000000000a1"},"status":"X","previousStatus":"C","reason":null,"creditType":null}}""";
 
     private const string RejectedCancellationBody =
-        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"invoice.cancellation_rejected","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"9f8e7d6c-0000-4000-8000-0000000000a1","type":"invoice","url":"/api/v4/invoices/9f8e7d6c-0000-4000-8000-0000000000a1"},"status":"V","previousStatus":"C","reason":"rejectedByRecipient"}}""";
+        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"invoice.cancellation_rejected","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"9f8e7d6c-0000-4000-8000-0000000000a1","type":"invoice","url":"/api/v4/invoices/9f8e7d6c-0000-4000-8000-0000000000a1"},"status":"V","previousStatus":"C","reason":"rejectedByRecipient","creditType":null}}""";
 
     private const string CompletedDownloadRequestBody =
-        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"download_request.completed","createdAt":"2026-10-12T18:47:53Z","personId":null,"data":{"relatedObject":{"id":"3c2b1a09-0000-4000-8000-0000000000b7","type":"download_request","url":"/api/v4/download-requests/3c2b1a09-0000-4000-8000-0000000000b7"},"status":null,"previousStatus":null,"reason":null}}""";
+        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"download_request.completed","createdAt":"2026-10-12T18:47:53Z","personId":null,"data":{"relatedObject":{"id":"3c2b1a09-0000-4000-8000-0000000000b7","type":"download_request","url":"/api/v4/download-requests/3c2b1a09-0000-4000-8000-0000000000b7"},"status":null,"previousStatus":null,"reason":null,"creditType":null}}""";
+
+    private const string CreditBalanceOwnerId = "rl-test-wh011-owner-a000000000000000";
+
+    private const string CreditBalanceCriticalBody =
+        """{"id":"52bc066d-78dd-4210-ad20-8043aeff257d","type":"credit_balance.critical","createdAt":"2026-12-02T12:42:38Z","personId":"rl-test-wh011-owner-a000000000000000","data":{"relatedObject":{"id":"rl-test-wh011-owner-a000000000000000","type":"person","url":"/api/v4/people/rl-test-wh011-owner-a000000000000000"},"status":"critical","previousStatus":"low","reason":null,"creditType":"stamp"}}""";
 
     // El sobre de "Enviar prueba" del back (POST /api/v4/webhooks/{id}/test): el recurso es el webhook mismo.
     private const string WebhookId = "6a5b4c3d-0000-4000-8000-0000000000c9";
 
     private const string WebhookTestBody =
-        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"webhook.test","createdAt":"2026-10-12T18:47:53Z","personId":null,"data":{"relatedObject":{"id":"6a5b4c3d-0000-4000-8000-0000000000c9","type":"webhook","url":"/api/v4/webhooks/6a5b4c3d-0000-4000-8000-0000000000c9"},"status":null,"previousStatus":null,"reason":null}}""";
+        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"webhook.test","createdAt":"2026-10-12T18:47:53Z","personId":null,"data":{"relatedObject":{"id":"6a5b4c3d-0000-4000-8000-0000000000c9","type":"webhook","url":"/api/v4/webhooks/6a5b4c3d-0000-4000-8000-0000000000c9"},"status":null,"previousStatus":null,"reason":null,"creditType":null}}""";
 
     private static readonly DateTimeOffset DeliveredAt = DateTimeOffset.FromUnixTimeSeconds(Timestamp);
 
@@ -60,7 +65,28 @@ public class WebhookBackInteropTests
             Assert.Equal("X", webhookEvent.Data.Status);
             Assert.Equal("C", webhookEvent.Data.PreviousStatus);
             Assert.Null(webhookEvent.Data.Reason);
+            Assert.Null(webhookEvent.Data.CreditType);
         }
+    }
+
+    [Fact]
+    public void A_back_credit_balance_event_reads_its_levels_person_and_credit_type()
+    {
+        var secret = BackWebhookSigner.GenerateSecret();
+        var headers = BackWebhookSigner.Headers("52bc066d-78dd-4210-ad20-8043aeff257d", Timestamp,
+            CreditBalanceCriticalBody, secret);
+
+        var webhookEvent = Webhook.Verify(headers, CreditBalanceCriticalBody, new[] { secret },
+            Webhook.DefaultTolerance, DeliveredAt);
+
+        Assert.Equal(WebhookEventTypes.CreditBalanceCritical, webhookEvent.Type);
+        Assert.Equal(CreditBalanceOwnerId, webhookEvent.PersonId);
+        Assert.Equal("critical", webhookEvent.Data.Status);
+        Assert.Equal("low", webhookEvent.Data.PreviousStatus);
+        Assert.Equal("stamp", webhookEvent.Data.CreditType);
+        Assert.Equal("person", webhookEvent.Data.RelatedObject.Type);
+        Assert.Equal(CreditBalanceOwnerId, webhookEvent.Data.RelatedObject.Id);
+        Assert.Equal("/api/v4/people/" + CreditBalanceOwnerId, webhookEvent.Data.RelatedObject.Url);
     }
 
     [Fact]
@@ -138,6 +164,9 @@ public class WebhookBackInteropTests
         Assert.Equal("download_request.completed", WebhookEventTypes.DownloadRequestCompleted);
         Assert.Equal("download_request.abandoned", WebhookEventTypes.DownloadRequestAbandoned);
         Assert.Equal("download_rule.suspended", WebhookEventTypes.DownloadRuleSuspended);
+        Assert.Equal("credit_balance.low", WebhookEventTypes.CreditBalanceLow);
+        Assert.Equal("credit_balance.critical", WebhookEventTypes.CreditBalanceCritical);
+        Assert.Equal("credit_balance.depleted", WebhookEventTypes.CreditBalanceDepleted);
     }
 }
 

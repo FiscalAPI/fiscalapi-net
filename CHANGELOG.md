@@ -2,6 +2,15 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.482] - 2026-12-02
+
+### Agregado
+
+- Eventos de webhook de saldo de créditos: `WebhookEventTypes.CreditBalanceLow` (`credit_balance.low`), `CreditBalanceCritical` (`credit_balance.critical`) y `CreditBalanceDepleted` (`credit_balance.depleted`). Llegan con `data.status` y `data.previousStatus` en `normal`, `low`, `critical` o `depleted`.
+- `WebhookEventData.CreditType` (`string`): el tipo de crédito del evento (`stamp`, `validation` o `ticket`). Solo lo traen los eventos `credit_balance.*`; es `null` en los demás.
+- `WebhookRelatedObject.Type` puede ser `person` (`Url` `/api/v4/people/{id}`) en los eventos de saldo.
+- Quien usa el SDK no cambia nada. Quien deserializa el sobre con su propio modelo puede leer `creditType` al final de `data`.
+
 ## [4.0.479] - 2026-11-27
 
 ### Agregado
