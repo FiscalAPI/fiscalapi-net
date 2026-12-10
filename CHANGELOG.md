@@ -2,6 +2,17 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.484] - 2026-12-10
+
+### Documentación
+
+- Los comentarios de crear y cancelar factura describen el 422 que llega cuando la llave privada (.key) del CSD guardado no tiene su contraseña: hay que volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña y, al crear, reintentar con una llave de idempotencia nueva.
+
+### Cambios del API (sin cambio en el SDK)
+
+- `Invoices.GetByIdAsync` y `Invoices.GetXmlAsync` responden 404 con «No se encontró la factura con el id <id>.» cuando la factura no existe (antes, «No such resource for the given Id: <id>»). Los demás 404 por id no cambian. El SDK no cambia de código.
+- Una llave privada (.key) guardada sin su contraseña responde 422 (antes, 500), con un mensaje que pide volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña: al crear una factura con el emisor por id y al cancelar por referencias (CSD), y al crear una solicitud o una regla de descarga masiva (e.firma). El SDK no cambia de código.
+
 ## [4.0.482] - 2026-12-02
 
 ### Agregado
