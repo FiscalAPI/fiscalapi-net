@@ -10,7 +10,7 @@ Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a qui
 
 ### Cambios del API (sin cambio en el SDK)
 
-- `Invoices.GetByIdAsync` y `Invoices.GetXmlAsync` responden 404 con «No se encontró la factura con el id <id>.» cuando la factura no existe (antes, «No such resource for the given Id: <id>»). Los demás 404 por id no cambian. El SDK no cambia de código.
+- `Invoices.GetByIdAsync` y `Invoices.GetXmlAsync` responden 404 con `No se encontró la factura con el id <id>.` cuando la factura no existe (antes, `No such resource for the given Id: <id>`). Los demás 404 por id no cambian. El SDK no cambia de código.
 - Una llave privada (.key) guardada sin su contraseña responde 422 (antes, 500), con un mensaje que pide volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña: al crear una factura con el emisor por id y al cancelar por referencias (CSD), y al crear una solicitud o una regla de descarga masiva (e.firma). El SDK no cambia de código.
 - `Tickets.CreateAsync` responde 422 con «La persona emisora no tiene un CSD vigente (certificado y llave privada): cárgalo para ingerir tickets.» cuando la persona emisora no tiene un CSD vigente, también si la llave privada (.key) de su CSD está guardada sin contraseña. El 422 llega antes de cobrar el crédito de ticket (antes, el ticket se aceptaba y su factura fallaba después). Si se envió una llave de idempotencia, el 422 queda guardado con ella: hay que reintentar con una nueva. El SDK no cambia de código.
 
