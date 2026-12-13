@@ -1,0 +1,167 @@
+{
+  "data": {
+    "versionCode": "4.0",
+    "series": "F",
+    "number": "EKU9003173C9-52",
+    "date": "2026-12-13T10:59:49.000",
+    "paymentFormCode": "01",
+    "paymentConditions": "Contado",
+    "subtotal": 43594.930000,
+    "discount": 511.700000,
+    "currencyCode": "MXN",
+    "exchangeRate": 1.000000,
+    "total": 49154.080000,
+    "totalTransferredTaxes": 6893.320000,
+    "totalWithheldTaxes": 822.470000,
+    "totalFederalTransferredTaxes": 6893.320000,
+    "totalFederalWithheldTaxes": 800.470000,
+    "totalLocalTransferredTaxes": 0.00,
+    "totalLocalWithheldTaxes": 22.00,
+    "localTaxes": [
+      {
+        "taxName": "CEDULAR",
+        "taxRate": 3.00,
+        "taxAmount": 6.00,
+        "taxFlagCode": "R"
+      },
+      {
+        "taxName": "ISH",
+        "taxRate": 8.00,
+        "taxAmount": 16.00,
+        "taxFlagCode": "R"
+      }
+    ],
+    "typeCode": "I",
+    "exportCode": "01",
+    "uuid": "60e1f6bc-ece7-4ac9-b88f-8fe0fbac3862",
+    "consecutive": 89,
+    "status": {
+      "id": "V",
+      "description": "Vigente",
+      "createdAt": "2024-08-10T15:46:30.373",
+      "updatedAt": null
+    },
+    "paymentMethodCode": "PUE",
+    "expeditionZipCode": "42501",
+    "issuer": {
+      "id": null,
+      "tin": "EKU9003173C9",
+      "legalName": "ESCUELA KEMPER URGATE",
+      "taxRegimeCode": "601"
+    },
+    "recipient": {
+      "id": null,
+      "tin": "EKU9003173C9",
+      "legalName": "ESCUELA KEMPER URGATE",
+      "zipCode": "42501",
+      "taxRegimeCode": "601",
+      "cfdiUseCode": "G01",
+      "email": "someone@somewhere.com"
+    },
+    "globalInformation": null,
+    "items": [
+      {
+        "itemCode": "01010101",
+        "quantity": 9.500000,
+        "unitOfMeasurementCode": "E48",
+        "description": "Invoicing software as a service",
+        "unitPrice": 3587.750000,
+        "taxObjectCode": "02",
+        "itemSku": "7506022301697",
+        "unitOfMeasurement": null,
+        "discount": 255.850000,
+        "amount": 34083.625000,
+        "itemTaxes": [
+          {
+            "base": 33827.775000,
+            "taxCode": "002",
+            "taxTypeCode": "Tasa",
+            "taxRate": 0.160000,
+            "taxFlagCode": "T",
+            "amount": 5412.444000
+          }
+        ]
+      },
+      {
+        "itemCode": "01010101",
+        "quantity": 8.000000,
+        "unitOfMeasurementCode": "E48",
+        "description": "Software Consultant",
+        "unitPrice": 250.850000,
+        "taxObjectCode": "02",
+        "itemSku": "7506022301698",
+        "unitOfMeasurement": null,
+        "discount": 255.850000,
+        "amount": 2006.800000,
+        "itemTaxes": [
+          {
+            "base": 1750.950000,
+            "taxCode": "002",
+            "taxTypeCode": "Tasa",
+            "taxRate": 0.160000,
+            "taxFlagCode": "T",
+            "amount": 280.152000
+          }
+        ]
+      },
+      {
+        "itemCode": "01010101",
+        "quantity": 6.000000,
+        "unitOfMeasurementCode": "E48",
+        "description": "Computer software",
+        "unitPrice": 1250.750000,
+        "taxObjectCode": "02",
+        "itemSku": "7506022301699",
+        "unitOfMeasurement": null,
+        "discount": 0.000000,
+        "amount": 7504.500000,
+        "itemTaxes": [
+          {
+            "base": 7504.500000,
+            "taxCode": "002",
+            "taxTypeCode": "Tasa",
+            "taxRate": 0.160000,
+            "taxFlagCode": "T",
+            "amount": 1200.720000
+          },
+          {
+            "base": 7504.500000,
+            "taxCode": "002",
+            "taxTypeCode": "Tasa",
+            "taxRate": 0.106666,
+            "taxFlagCode": "R",
+            "amount": 800.474997
+          }
+        ]
+      }
+    ],
+    "responses": [
+      {
+        "invoiceId": "6f24aa46-32cc-4a1b-ad07-3e49be8609f8",
+        "invoiceUuid": "60e1f6bc-ece7-4ac9-b88f-8fe0fbac3862",
+        "invoiceCertificateNumber": "30001000000500003416",
+        "invoiceBase64Sello": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+        "invoiceSignatureDate": "2026-12-13T11:04:50.000",
+        "invoiceBase64QrCode": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+        "invoiceBase64": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+        "satBase64Sello": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+        "satBase64OriginalString": "PD94bWwgdmVyc2lvbj0iMS4wIj8+",
+        "satCertificateNumber": "30001000000500003456",
+        "id": "cab28686-fdef-4ecb-bd6b-fd8e0585473d",
+        "createdAt": "2026-12-13T11:04:50.101",
+        "updatedAt": "2026-12-13T11:04:50.101"
+      }
+    ],
+    "metadata": {
+      "mode": "values"
+    },
+    "tenantId": "3f1c2a7e-5b4d-4e6f-9a8b-0c1d2e3f4a5b",
+    "id": "6f24aa46-32cc-4a1b-ad07-3e49be8609f8",
+    "createdAt": "2026-12-13T11:04:50.101",
+    "updatedAt": "2026-12-13T11:04:50.101"
+  },
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}

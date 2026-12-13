@@ -545,6 +545,13 @@ if (apiResponse.Succeeded)
 
 Al firmar, todas las personas del tenant con el RFC del certificado quedan con `ManifestStatusId` en `Signed` (`ManifestStatusIds.Signed`).
 
+La `idempotencyKey` también es opcional al firmar: con ella, repetir la misma petición con la misma llave de idempotencia en 24 h devuelve la respuesta original (con `Idempotent-Replayed: true`) y no firma otra vez, también si fue un error. Para reenviar después de un error, usa una llave nueva.
+
+```csharp
+// El SDK no reintenta solo: la llave de idempotencia la da el integrador y se reutiliza para reintentar la misma firma
+var apiResponse = await fiscalApi.Manifests.SignAsync(request, idempotencyKey: "550e8400-e29b-41d4-a716-446655440000");
+```
+
 ### 9. Búsqueda en Catálogos del SAT
 
 ```csharp

@@ -44,6 +44,56 @@ namespace Fiscalapi.Models
         public decimal Total { get; set; }
 
         /// <summary>
+        /// Total de impuestos trasladados en la moneda de la factura, con los impuestos locales; 0 en pagos y nómina.
+        /// Solo de lectura: llega en la respuesta de CreateAsync y de GetByIdAsync; si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public decimal? TotalTransferredTaxes { get; set; }
+
+        /// <summary>
+        /// Total de impuestos retenidos en la moneda de la factura, con los impuestos locales; 0 en pagos y nómina.
+        /// Solo de lectura: llega en la respuesta de CreateAsync y de GetByIdAsync; si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public decimal? TotalWithheldTaxes { get; set; }
+
+        /// <summary>
+        /// Parte federal de TotalTransferredTaxes (federal más local es el total). Solo de lectura: llega en GetByIdAsync
+        /// con detalles; sin detalles y al crear es null. Si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public decimal? TotalFederalTransferredTaxes { get; set; }
+
+        /// <summary>
+        /// Parte federal de TotalWithheldTaxes (federal más local es el total). Solo de lectura: llega en GetByIdAsync con
+        /// detalles; sin detalles y al crear es null. Si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public decimal? TotalFederalWithheldTaxes { get; set; }
+
+        /// <summary>
+        /// Parte local de TotalTransferredTaxes (complemento Impuestos locales). Solo de lectura: llega en GetByIdAsync
+        /// con detalles; sin detalles y al crear es null. Si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public decimal? TotalLocalTransferredTaxes { get; set; }
+
+        /// <summary>
+        /// Parte local de TotalWithheldTaxes (complemento Impuestos locales). Solo de lectura: llega en GetByIdAsync con
+        /// detalles; sin detalles y al crear es null. Si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public decimal? TotalLocalWithheldTaxes { get; set; }
+
+        /// <summary>
+        /// Impuestos locales de la factura (TaxRate en porcentaje: 0.20 es 0.20 %). Solo de lectura: llega en
+        /// GetByIdAsync con detalles, vacío si la factura no tiene el complemento; sin detalles y al crear es null. Para
+        /// enviarlos al crear se usa Complement.LocalTaxes. Si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public List<LocalTax> LocalTaxes { get; set; }
+
+        /// <summary>
         /// Folio fiscal (UUID) que asigna el PAC al timbrar: llega en la respuesta de CreateAsync, GetByIdAsync y
         /// GetListAsync (solo lectura en la API: al crear, el API lo ignora).
         /// </summary>
@@ -115,6 +165,14 @@ namespace Fiscalapi.Models
         public string ItemSku { get; set; }
         public string UnitOfMeasurement { get; set; }
         public decimal Discount { get; set; }
+
+        /// <summary>
+        /// Importe del concepto tal como se timbró, en la moneda de la factura. Solo de lectura: llega en la respuesta de
+        /// CreateAsync y de GetByIdAsync; si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public decimal? Amount { get; set; }
+
         public List<CustomsInfo> CustomsInfo { get; set; }
         public List<InvoiceItemTax> ItemTaxes { get; set; }
         public OnBehalfOf OnBehalfOf { get; set; }
@@ -159,9 +217,19 @@ namespace Fiscalapi.Models
         public string TaxTypeCode { get; set; }
         public decimal TaxRate { get; set; }
 
-        /// <summary>Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la calcula.</summary>
+        /// <summary>
+        /// Base en las unidades de la cuota, hasta 6 decimales. Obligatoria con Cuota; con Tasa o Exento FiscalAPI la
+        /// calcula. En la respuesta de CreateAsync y de GetByIdAsync es la base con la que se timbró el impuesto.
+        /// </summary>
         public decimal? Base { get; set; }
         public string TaxFlagCode { get; set; }
+
+        /// <summary>
+        /// Importe del traslado o de la retención tal como se timbró, en la moneda de la factura. Solo de lectura: llega
+        /// en la respuesta de CreateAsync y de GetByIdAsync; si es null no se envía.
+        /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public decimal? Amount { get; set; }
     }
 
     public class OnBehalfOf
