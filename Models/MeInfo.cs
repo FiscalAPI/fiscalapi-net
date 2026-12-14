@@ -23,6 +23,12 @@ namespace Fiscalapi.Models
         /// <summary>Tenant de la persona (el del header X-TENANT-KEY).</summary>
         public string TenantId { get; set; }
 
+        /// <summary>Nombre del tenant; al suplantar, el del tenant suplantado.</summary>
+        public string TenantName { get; set; }
+
+        /// <summary>Nombre o razón social del owner del tenant; null si no tiene owner.</summary>
+        public string OwnerName { get; set; }
+
         /// <summary>Ambiente que responde: Development, Test o Production.</summary>
         public string Environment { get; set; }
 

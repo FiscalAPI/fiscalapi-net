@@ -1,0 +1,100 @@
+{
+  "data": {
+    "id": "dabc211c-a48b-4baf-ab5c-f04c29f1c281",
+    "legalName": "ESCUELA KEMPER URGATE",
+    "tin": "EKU9003173C9",
+    "email": "persona@example.com",
+    "tenantId": "3f1c2a7e-5b4d-4e6f-9a8b-0c1d2e3f4a5b",
+    "tenantName": "ESCUELA KEMPER URGATE",
+    "ownerName": "ESCUELA KEMPER URGATE",
+    "environment": "Development",
+    "isOwner": true,
+    "features": {
+      "isOwner": true,
+      "roles": [
+        "Owner"
+      ],
+      "permissions": [
+        "SatValidations.Read",
+        "SatValidations.Run",
+        "Invoices.Read",
+        "Invoices.Issue",
+        "Invoices.Cancel",
+        "Invoices.Send",
+        "Invoices.CheckStatus",
+        "Invoices.Calculate",
+        "Tickets.Read",
+        "Tickets.Create",
+        "Tickets.Cancel",
+        "AutoInvoice.Read",
+        "AutoInvoice.Manage",
+        "StripeApp.Read",
+        "StripeApp.Manage",
+        "Webhooks.Manage",
+        "XmlDownloader.Read",
+        "DownloadRules.Create",
+        "Billing.Read",
+        "Billing.Purchase",
+        "ApiKeys.Manage",
+        "Reports.Manage",
+        "Catalogs.Read",
+        "Products.Manage",
+        "TaxFiles.Manage",
+        "People.Manage",
+        "Kpis.Read",
+        "Manifests.Manage",
+        "TestAccounts.Reactivate",
+        "TenantSettings.Read",
+        "TenantSettings.Manage",
+        "Notifications.Read",
+        "Feedback.Send",
+        "Credits.Read",
+        "Credits.Transfer",
+        "Credits.TransferOnBehalf"
+      ],
+      "denied": {},
+      "features": {
+        "emision_cfdi": {
+          "values": {}
+        },
+        "auto_cfdi": {
+          "values": {}
+        },
+        "descarga_cfdi": {
+          "values": {
+            "seats": 1
+          }
+        }
+      },
+      "subscription": {
+        "status": "active",
+        "isAvailable": true
+      },
+      "seatAssignments": [
+        {
+          "featureCode": "descarga_cfdi",
+          "units": 1,
+          "status": "Active"
+        }
+      ]
+    },
+    "balances": [
+      {
+        "creditType": 1,
+        "available": 22
+      },
+      {
+        "creditType": 2,
+        "available": 800
+      },
+      {
+        "creditType": 3,
+        "available": 381
+      }
+    ]
+  },
+  "succeeded": true,
+  "message": "",
+  "details": "",
+  "httpStatusCode": 200
+}

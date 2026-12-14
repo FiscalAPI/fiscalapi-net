@@ -11,7 +11,8 @@ public class MeServiceTests
 {
     private const string MeResponse = """
         {"data":{"id":"78d380fd-1b69-4e3c-8bc0-4f57737f7d5f","legalName":"KARLA FUENTE NOLASCO","tin":"FUNK671228PH6",
-        "email":"persona@example.com","tenantId":"102e5f13-e114-41dd-bea7-507fce177281","environment":"Test","isOwner":true,
+        "email":"persona@example.com","tenantId":"102e5f13-e114-41dd-bea7-507fce177281",
+        "tenantName":"Tenant de pruebas","ownerName":"KARLA FUENTE NOLASCO","environment":"Test","isOwner":true,
         "features":{"isOwner":true,"roles":["Owner"],"permissions":["Invoices.Read","Invoices.Issue"],
         "denied":{"Tickets.Create":{"missingFeatures":["auto_cfdi"]}},
         "features":{"emision_cfdi":{"values":{}},"descarga_cfdi":{"values":{"seats":2}}},
@@ -52,6 +53,8 @@ public class MeServiceTests
         Assert.Equal("FUNK671228PH6", me.Tin);
         Assert.Equal("persona@example.com", me.Email);
         Assert.Equal("102e5f13-e114-41dd-bea7-507fce177281", me.TenantId);
+        Assert.Equal("Tenant de pruebas", me.TenantName);
+        Assert.Equal("KARLA FUENTE NOLASCO", me.OwnerName);
         Assert.Equal("Test", me.Environment);
         Assert.True(me.IsOwner);
 
@@ -70,6 +73,20 @@ public class MeServiceTests
         Assert.Equal(
             new[] { (CreditType.Stamp, 7), (CreditType.Validation, 3) },
             me.Balances.Select(b => (b.CreditType, b.Available)));
+    }
+
+    [Fact]
+    public async Task GetAsync_ReadsTheTenantAndOwnerNamesOfTheRealResponse()
+    {
+        _api.RespondWith(FakeApi.ReadFixture("me-context.json"));
+
+        var response = await Me.GetAsync();
+
+        Assert.True(response.Succeeded);
+        var me = response.Data;
+        Assert.Equal("3f1c2a7e-5b4d-4e6f-9a8b-0c1d2e3f4a5b", me.TenantId);
+        Assert.Equal("ESCUELA KEMPER URGATE", me.TenantName);
+        Assert.Equal("ESCUELA KEMPER URGATE", me.OwnerName);
     }
 
     [Fact]
