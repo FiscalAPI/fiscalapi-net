@@ -21,13 +21,16 @@ namespace Fiscalapi.Services
 
         private string BaseEndpoint => $"api/{_apiVersion}/reportrules";
 
+        // Escapado para que un id con "/" o ".." no salga del recurso: Uri normaliza "../" y cambiaría la ruta.
+        private string ItemEndpoint(string id) => $"{BaseEndpoint}/{Uri.EscapeDataString(id)}";
+
         public Task<ApiResponse<List<ReportRule>>> GetListAsync()
             => _httpClient.GetAsync<List<ReportRule>>(BaseEndpoint);
 
         public Task<ApiResponse<ReportRule>> GetByIdAsync(string id)
         {
             ValidateId(id);
-            return _httpClient.GetAsync<ReportRule>($"{BaseEndpoint}/{id}");
+            return _httpClient.GetAsync<ReportRule>(ItemEndpoint(id));
         }
 
         public Task<ApiResponse<string>> CreateAsync(ReportRule reportRule)
@@ -49,13 +52,13 @@ namespace Fiscalapi.Services
                 throw new ArgumentNullException(nameof(reportRule), "No se acepta una regla de reporte nula");
 
             reportRule.Id = id;
-            return _httpClient.PutAsync<bool>($"{BaseEndpoint}/{id}", reportRule);
+            return _httpClient.PutAsync<bool>(ItemEndpoint(id), reportRule);
         }
 
         public Task<ApiResponse<bool>> DeleteAsync(string id)
         {
             ValidateId(id);
-            return _httpClient.DeleteAsync($"{BaseEndpoint}/{id}");
+            return _httpClient.DeleteAsync(ItemEndpoint(id));
         }
 
         // Sin id, la ruta sería la de la lista (GET) o la colección (DELETE): se rechaza antes de llamar al API.

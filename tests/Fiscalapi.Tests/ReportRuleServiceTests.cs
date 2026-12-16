@@ -114,6 +114,19 @@ public class ReportRuleServiceTests
         Assert.True(response.Data);
     }
 
+    [Fact]
+    public async Task IdBasedOperations_EscapeTheIdSoItCannotLeaveTheRulesPath()
+    {
+        const string escapedPath = "/api/v4/reportrules/..%2Fapikeys%2Fabc";
+        _api.RespondWith($"{{\"data\":{{\"id\":\"{RuleId}\"}},\"succeeded\":true}}");
+        await Rules.GetByIdAsync("../apikeys/abc");
+        _api.RespondWith("{\"data\":true,\"succeeded\":true}");
+        await Rules.DeleteAsync("../apikeys/abc");
+
+        Assert.Equal(2, _api.Requests.Count);
+        Assert.All(_api.Requests, request => Assert.Equal(escapedPath, request.Uri.AbsolutePath));
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("")]
