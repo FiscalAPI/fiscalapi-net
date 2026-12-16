@@ -15,6 +15,8 @@
         IDownloadCatalogService DownloadCatalogs { get; }
         IDownloadRuleService DownloadRules { get; }
         IDownloadRequestService DownloadRequests { get; }
+        IReportRuleService ReportRules { get; }
+        IReportService Reports { get; }
         IStampService Stamps { get; }
         IManifestService Manifests { get; }
         ISatValidationService SatValidations { get; }

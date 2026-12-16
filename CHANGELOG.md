@@ -2,6 +2,17 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.486] - 2026-12-16
+
+### Agregado
+
+- Servicio de reglas de reporte (`ReportRules`, `IReportRuleService`): `GetListAsync()`, `GetByIdAsync(id)`, `CreateAsync(reportRule)` (responde el id de la regla), `UpdateAsync(id, reportRule)` (responde `true` si se guardó) y `DeleteAsync(id)`. Las reglas no se paginan. Un `ReportRule` lleva el RFC (`Tin`), el logo (`Base64Logo`), los colores (`BandColor`, `FontColor`) y los ids de reporte de ingreso, egreso, pago, nómina y traslado.
+- Listar reportes (`Reports.GetListAsync()`, `IReportService`): los reportes del sistema y los personalizados del tenant que una regla de reporte puede usar en sus campos `*ReportId`. Tampoco se paginan.
+
+### Cambiado
+
+- Reglas de reporte: editar o eliminar la regla predeterminada de FiscalAPI (id `1`) responde 404 (`No such resource for the given Id: 1`), como al consultarla, en lugar de 403 `Operation denied.`: fuera de FiscalAPI esa regla no existe.
+
 ## [4.0.484] - 2026-12-10
 
 ### Agregado
