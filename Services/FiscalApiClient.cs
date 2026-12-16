@@ -19,6 +19,8 @@ namespace Fiscalapi.Services
         public IDownloadCatalogService DownloadCatalogs { get; }
         public IDownloadRuleService DownloadRules { get; }
         public IDownloadRequestService DownloadRequests { get; }
+        public IReportRuleService ReportRules { get; }
+        public IReportService Reports { get; }
         public IStampService Stamps { get; }
         public IManifestService Manifests { get; }
         public ISatValidationService SatValidations { get; }
@@ -42,6 +44,8 @@ namespace Fiscalapi.Services
             DownloadCatalogs = new DownloadCatalogService(httpClient, apiVersion);
             DownloadRules = new DownloadRuleService(httpClient, apiVersion);
             DownloadRequests = new DownloadRequestService(httpClient, apiVersion);
+            ReportRules = new ReportRuleService(httpClient, apiVersion);
+            Reports = new ReportService(httpClient, apiVersion);
             Stamps = new StampService(httpClient, apiVersion);
             Manifests = new ManifestService(httpClient, apiVersion);
             SatValidations = new SatValidationService(httpClient, apiVersion);
