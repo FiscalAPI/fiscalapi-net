@@ -50,6 +50,12 @@ namespace Fiscalapi.Models
         public string TenantId { get; set; }
         public bool IsOwner { get; set; } // true si la persona es el owner de su tenant (solo lectura en la API)
         public DateTime? ValidTo { get; set; } // Fin de vigencia de la persona; la asigna el API, casi siempre null e informativa (solo lectura en la API)
+
+        //Esquema de cobro y plazo de pago (solo lectura en la API)
+        public string BillingSchemeId { get; set; } // "Prepaid" o "PayAsYouGo"; lo asigna el API (solo lectura en la API)
+        public CatalogDto BillingScheme { get; set; } // Solo lectura en la API
+        public string PaymentTermId { get; set; } // Plazo de pago, p. ej. "30"; puede ser null (solo lectura en la API)
+        public CatalogDto PaymentTerm { get; set; } // Puede ser null (solo lectura en la API)
     }
 
     /// <summary>

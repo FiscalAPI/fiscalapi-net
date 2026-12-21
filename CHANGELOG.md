@@ -2,6 +2,12 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.492] - 2026-12-20
+
+### Agregado
+
+- `Person.BillingSchemeId` y `Person.BillingScheme` (esquema de cobro, `Prepaid` o `PayAsYouGo`) y `Person.PaymentTermId` y `Person.PaymentTerm` (plazo de pago, p. ej. `30`; pueden ser null). Son de solo lectura: llegan en `Persons.GetByIdAsync`, `Persons.GetListAsync` y en las respuestas de crear y actualizar persona. El API los asigna; no hay que asignarlos al crear o actualizar.
+
 ## [4.0.486] - 2026-12-16
 
 ### Agregado
