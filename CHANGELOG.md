@@ -2,6 +2,16 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.492] - 2026-12-20
+
+### Agregado
+
+- `Person.BillingSchemeId` y `Person.BillingScheme` (esquema de cobro, `Prepaid` o `PayAsYouGo`) y `Person.PaymentTermId` y `Person.PaymentTerm` (plazo de pago, p. ej. `30`; pueden ser null). Son de solo lectura: llegan en `Persons.GetByIdAsync`, `Persons.GetListAsync` y en las respuestas de crear y actualizar persona. El API los asigna; no hay que asignarlos al crear o actualizar.
+- Eventos de webhook del pago por uso: `WebhookEventTypes.UsageOrderOpen` (`usage_order.open`), `UsageOrderPaid` (`usage_order.paid`), `UsageOrderWaived` (`usage_order.waived`) y `UsageOrderUncollectible` (`usage_order.uncollectible`), con `data.status` y `data.previousStatus` en `open`, `paid`, `waived` o `uncollectible`; y `BillingSchemePayAsYouGo` (`billing_scheme.pay_as_you_go`) y `BillingSchemePrepaid` (`billing_scheme.prepaid`), con `data.status` y `data.previousStatus` en `Prepaid` o `PayAsYouGo`.
+- `WebhookEventData.Reason` en `usage_order.paid` es `automaticCharge` o `checkout`, y en `billing_scheme.*` es `accepted`, `restored`, `overdue`, `uncollectible` o `ended`.
+- `WebhookRelatedObject.Type` puede ser `usage_order` (`Url` `/api/v4/pay-as-you-go/orders/{id}`) en los eventos `usage_order.*`; en `billing_scheme.*` es `person`, el owner del tenant.
+- Los seis son de selección explícita: un webhook suscrito a `*` no los recibe; hay que listarlos en sus eventos.
+
 ## [4.0.486] - 2026-12-16
 
 ### Agregado

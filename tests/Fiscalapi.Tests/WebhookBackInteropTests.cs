@@ -34,6 +34,15 @@ public class WebhookBackInteropTests
     private const string CreditBalanceCriticalBody =
         """{"id":"52bc066d-78dd-4210-ad20-8043aeff257d","type":"credit_balance.critical","createdAt":"2026-12-02T12:42:38Z","personId":"rl-test-wh011-owner-a000000000000000","data":{"relatedObject":{"id":"rl-test-wh011-owner-a000000000000000","type":"person","url":"/api/v4/people/rl-test-wh011-owner-a000000000000000"},"status":"critical","previousStatus":"low","reason":null,"creditType":"stamp"}}""";
 
+    // Los sobres del pago por uso: la orden en usage_order.* y el owner del tenant en billing_scheme.*.
+    private const string UsageOrderId = "7e1d2c3b-0000-4000-8000-0000000000d4";
+
+    private const string PaidUsageOrderBody =
+        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"usage_order.paid","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"7e1d2c3b-0000-4000-8000-0000000000d4","type":"usage_order","url":"/api/v4/pay-as-you-go/orders/7e1d2c3b-0000-4000-8000-0000000000d4"},"status":"paid","previousStatus":"open","reason":"automaticCharge","creditType":null}}""";
+
+    private const string PrepaidBillingSchemeBody =
+        """{"id":"0f6b2c1e-7d3a-4e8b-9c51-2a4d6e8f0b13","type":"billing_scheme.prepaid","createdAt":"2026-10-12T18:47:53Z","personId":"4b1c2d3e-0000-4000-8000-000000000002","data":{"relatedObject":{"id":"4b1c2d3e-0000-4000-8000-000000000002","type":"person","url":"/api/v4/people/4b1c2d3e-0000-4000-8000-000000000002"},"status":"Prepaid","previousStatus":"PayAsYouGo","reason":"overdue","creditType":null}}""";
+
     // El sobre de "Enviar prueba" del back (POST /api/v4/webhooks/{id}/test): el recurso es el webhook mismo.
     private const string WebhookId = "6a5b4c3d-0000-4000-8000-0000000000c9";
 
@@ -87,6 +96,45 @@ public class WebhookBackInteropTests
         Assert.Equal("person", webhookEvent.Data.RelatedObject.Type);
         Assert.Equal(CreditBalanceOwnerId, webhookEvent.Data.RelatedObject.Id);
         Assert.Equal("/api/v4/people/" + CreditBalanceOwnerId, webhookEvent.Data.RelatedObject.Url);
+    }
+
+    [Fact]
+    public void A_back_usage_order_event_reads_the_order_its_statuses_and_the_payment_reason()
+    {
+        var secret = BackWebhookSigner.GenerateSecret();
+        var headers = BackWebhookSigner.Headers(EventId, Timestamp, PaidUsageOrderBody, secret);
+
+        var webhookEvent = Webhook.Verify(headers, PaidUsageOrderBody, new[] { secret }, Webhook.DefaultTolerance,
+            DeliveredAt);
+
+        Assert.Equal(WebhookEventTypes.UsageOrderPaid, webhookEvent.Type);
+        Assert.Equal(PersonId, webhookEvent.PersonId);
+        Assert.Equal(UsageOrderId, webhookEvent.Data.RelatedObject.Id);
+        Assert.Equal("usage_order", webhookEvent.Data.RelatedObject.Type);
+        Assert.Equal("/api/v4/pay-as-you-go/orders/" + UsageOrderId, webhookEvent.Data.RelatedObject.Url);
+        Assert.Equal("paid", webhookEvent.Data.Status);
+        Assert.Equal("open", webhookEvent.Data.PreviousStatus);
+        Assert.Equal("automaticCharge", webhookEvent.Data.Reason);
+        Assert.Null(webhookEvent.Data.CreditType);
+    }
+
+    [Fact]
+    public void A_back_billing_scheme_event_reads_the_owner_the_schemes_and_the_reason()
+    {
+        var secret = BackWebhookSigner.GenerateSecret();
+        var headers = BackWebhookSigner.Headers(EventId, Timestamp, PrepaidBillingSchemeBody, secret);
+
+        var webhookEvent = Webhook.Verify(headers, PrepaidBillingSchemeBody, new[] { secret },
+            Webhook.DefaultTolerance, DeliveredAt);
+
+        Assert.Equal(WebhookEventTypes.BillingSchemePrepaid, webhookEvent.Type);
+        Assert.Equal(PersonId, webhookEvent.PersonId);
+        Assert.Equal(PersonId, webhookEvent.Data.RelatedObject.Id);
+        Assert.Equal("person", webhookEvent.Data.RelatedObject.Type);
+        Assert.Equal("/api/v4/people/" + PersonId, webhookEvent.Data.RelatedObject.Url);
+        Assert.Equal("Prepaid", webhookEvent.Data.Status);
+        Assert.Equal("PayAsYouGo", webhookEvent.Data.PreviousStatus);
+        Assert.Equal("overdue", webhookEvent.Data.Reason);
     }
 
     [Fact]
@@ -167,6 +215,12 @@ public class WebhookBackInteropTests
         Assert.Equal("credit_balance.low", WebhookEventTypes.CreditBalanceLow);
         Assert.Equal("credit_balance.critical", WebhookEventTypes.CreditBalanceCritical);
         Assert.Equal("credit_balance.depleted", WebhookEventTypes.CreditBalanceDepleted);
+        Assert.Equal("usage_order.open", WebhookEventTypes.UsageOrderOpen);
+        Assert.Equal("usage_order.paid", WebhookEventTypes.UsageOrderPaid);
+        Assert.Equal("usage_order.waived", WebhookEventTypes.UsageOrderWaived);
+        Assert.Equal("usage_order.uncollectible", WebhookEventTypes.UsageOrderUncollectible);
+        Assert.Equal("billing_scheme.pay_as_you_go", WebhookEventTypes.BillingSchemePayAsYouGo);
+        Assert.Equal("billing_scheme.prepaid", WebhookEventTypes.BillingSchemePrepaid);
     }
 }
 
