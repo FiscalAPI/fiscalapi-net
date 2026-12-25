@@ -10,7 +10,7 @@ Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a qui
 
 ### Comportamiento del API
 
-- Crear factura con llave de idempotencia: si la confirmación del timbrado no llega a tiempo, el API responde 500 y verifica el resultado. Repetir la misma solicitud con la misma llave responde 409 con `Retry-After` durante la verificación y después 200 con la factura; si la factura no se timbró, el timbre se reembolsa y la solicitud se ejecuta de nuevo. No uses una llave nueva en ese caso.
+- Crear factura con llave de idempotencia: si la confirmación del timbrado no llega a tiempo, el API responde 500 y verifica el resultado. Repetir la misma solicitud con la misma llave responde 409 con `Retry-After` de 60 segundos durante la verificación y después 200 con la factura. Si la factura no se timbró, o Fiscalapi solicitó su cancelación, la solicitud se ejecuta de nuevo y consume un timbre; el primero se reembolsa, en el caso de la cancelación cuando el SAT la confirme. No uses una llave nueva. Si el 409 continúa después de una hora, busca la factura y, si no aparece, escribe a soporte antes de emitirla otra vez.
 
 ## [4.0.492] - 2026-12-20
 

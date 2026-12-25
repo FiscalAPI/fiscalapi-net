@@ -314,7 +314,7 @@ var invoice = new Invoice
 var apiResponse = await fiscalApi.Invoices.CreateAsync(invoice);
 ```
 
-La `idempotencyKey` es opcional: con ella, repetir la misma petición con la misma llave de idempotencia en 24 h devuelve la factura original (con `Idempotent-Replayed: true`) y no timbra otra vez.
+La `idempotencyKey` es opcional: con ella, repetir la misma petición con la misma llave de idempotencia en 24 h devuelve la factura original (con `Idempotent-Replayed: true`) y no timbra otra vez. Si un 500 dice que no se recibió a tiempo la confirmación del timbrado, repite la misma petición con la misma llave cada minuto: responde 409 durante la verificación y después la factura, o la emite de nuevo si no se timbró. No uses una llave nueva.
 
 ```csharp
 // El SDK no reintenta solo: la llave de idempotencia la da el integrador y se reutiliza para reintentar la misma factura
