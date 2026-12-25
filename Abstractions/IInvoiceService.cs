@@ -21,6 +21,9 @@ namespace Fiscalapi.Abstractions
         /// Idempotency-Key: repetir la misma llave de idempotencia con la misma petición, dentro de 24 h, devuelve la factura original con el
         /// header Idempotent-Replayed: true y sin timbrar otra vez; con otra petición, 422; con la original aún en proceso, 409.
         /// Sin ella, el header no se envía.
+        /// Si un 500 dice que no se recibió a tiempo la confirmación del timbrado, repite la misma petición con la
+        /// misma llave cada minuto: responde 409 durante la verificación y después la factura, o la emite de nuevo si
+        /// no se timbró. No uses una llave nueva.
         /// Un 422 también llega cuando el emisor va por id y la llave privada (.key) de su CSD guardado no tiene su
         /// contraseña; hay que volver a cargar el certificado (.cer) y la llave privada (.key) con su contraseña y, si
         /// enviaste una llave de idempotencia, reintentar con una nueva.

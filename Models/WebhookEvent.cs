@@ -100,6 +100,9 @@ namespace Fiscalapi.Models
         /// <summary>La cancelación en proceso se rechazó y la factura volvió a vigente (<c>C</c> → <c>V</c>).</summary>
         public const string InvoiceCancellationRejected = "invoice.cancellation_rejected";
 
+        /// <summary>Fiscalapi confirmó el timbrado de una factura cuya respuesta pudo no llegar; la factura está vigente (→ <c>V</c>).</summary>
+        public const string InvoiceRecovered = "invoice.recovered";
+
         /// <summary>La solicitud de descarga masiva terminó con éxito (→ <c>3</c>).</summary>
         public const string DownloadRequestCompleted = "download_request.completed";
 

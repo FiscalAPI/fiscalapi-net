@@ -2,6 +2,16 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.498] - 2026-12-24
+
+### Agregado
+
+- Evento de webhook `WebhookEventTypes.InvoiceRecovered` (`invoice.recovered`): Fiscalapi confirmó el timbrado de una factura cuya respuesta pudo no llegar. El recurso es la factura, con `data.status` en `V` y `data.previousStatus` y `data.reason` en `null`. Un webhook suscrito a `*` también lo recibe.
+
+### Comportamiento del API
+
+- Crear factura con llave de idempotencia: si la confirmación del timbrado no llega a tiempo, el API responde 500 y verifica el resultado. Repetir la misma solicitud con la misma llave responde 409 con `Retry-After` de 60 segundos durante la verificación y después 200 con la factura. Si la factura no se timbró, o Fiscalapi solicitó su cancelación, la solicitud se ejecuta de nuevo y consume un timbre; el primero se reembolsa, en el caso de la cancelación cuando el SAT la confirme. No uses una llave nueva. Si el 409 continúa después de una hora, busca la factura y, si no aparece, escribe a soporte antes de emitirla otra vez.
+
 ## [4.0.492] - 2026-12-20
 
 ### Agregado

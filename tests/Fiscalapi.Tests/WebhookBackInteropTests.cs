@@ -209,6 +209,7 @@ public class WebhookBackInteropTests
         Assert.Equal("invoice.cancellation_requested", WebhookEventTypes.InvoiceCancellationRequested);
         Assert.Equal("invoice.canceled", WebhookEventTypes.InvoiceCanceled);
         Assert.Equal("invoice.cancellation_rejected", WebhookEventTypes.InvoiceCancellationRejected);
+        Assert.Equal("invoice.recovered", WebhookEventTypes.InvoiceRecovered);
         Assert.Equal("download_request.completed", WebhookEventTypes.DownloadRequestCompleted);
         Assert.Equal("download_request.abandoned", WebhookEventTypes.DownloadRequestAbandoned);
         Assert.Equal("download_rule.suspended", WebhookEventTypes.DownloadRuleSuspended);
