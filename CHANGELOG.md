@@ -6,6 +6,7 @@ Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a qui
 
 ### Cambios incompatibles (BREAKING)
 
+- Recompila los ensamblados que usan el SDK: cambia el tipo de las propiedades de los dos puntos siguientes, y uno compilado contra una versión anterior falla al asignarlas con `MissingMethodException`.
 - `Invoice.ExchangeRate` e `InvoicePayment.ExchangeRate` son `decimal?` y ya no valen 1 por omisión: sin asignarlos, no se envían. Una factura o un pago en `MXN` no cambia. Con otra moneda, asigna el tipo de cambio del día de la operación. Deja de compilar el código que los lee como `decimal`: usa `ExchangeRate ?? 1m` o `ExchangeRate.Value`.
 - `Payroll.DaysPaid` y `Mercancia.ValorDolares` son `decimal?`: sin asignarlos no se envían (se enviaban en 0) y la API responde la falla del campo; un 0 asignado sí se envía. Deja de compilar el código que los lee como `decimal`: usa `DaysPaid ?? 0m` o `DaysPaid.Value`.
 - API, crear factura (`POST /api/v4/invoices`) y calcular importes (`POST /api/v4/invoices/calculate`): con una moneda distinta de `MXN` y `XXX`, `ExchangeRate` es obligatorio; si falta, responde 400 de validación. En `USD` tampoco puede valer 1. Aplica al tipo de cambio de la factura, con `CurrencyCode`, y al del complemento de pago, con la moneda del pago. Con `MXN` y `XXX` puede omitirse. Para migrar, envía el tipo de cambio del día de la operación.

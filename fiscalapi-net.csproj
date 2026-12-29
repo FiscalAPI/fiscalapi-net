@@ -11,7 +11,8 @@
 	  <PackageId>Fiscalapi</PackageId>
 	  <Authors>Fiscalapi</Authors>
 	  <PackageIcon>fiscalapi.png</PackageIcon>
-	  <Summary>Genera facturas CFDI válidas ante el SAT consumiento el api de https://www.fiscalapi.com</Summary>
+	  <Summary>Genera facturas CFDI válidas ante el SAT consumiendo el API de https://www.fiscalapi.com</Summary>
+	  <Description>Genera facturas CFDI válidas ante el SAT consumiendo el API de https://www.fiscalapi.com</Description>
 	  <PackageTags>factura cfdi facturacion mexico sat</PackageTags>
 	  <Title>Fiscalapi</Title>
 	  <Owners>Fiscalapi</Owners>
