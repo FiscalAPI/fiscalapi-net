@@ -130,7 +130,8 @@ namespace Fiscalapi.Models
         public decimal BaseSalaryForContributions { get; set; }
         public decimal IntegratedDailySalary { get; set; }
         public string SubcontractorRfc { get; set; }
-        public decimal TimePercentage { get; set; }
+        /// <summary>De 0.001 a 100; solo aplica con <see cref="SubcontractorRfc"/>. Sin asignarlo no se envía.</summary>
+        public decimal? TimePercentage { get; set; }
     }
 
     public class EmployerData : BaseDto
@@ -148,6 +149,7 @@ namespace Fiscalapi.Models
         public string OriginEmployerTin { get; set; }
         public CatalogDto SatFundSource { get; set; } // Rename to SatFundingSource
         public string SatFundSourceId { get; set; }
-        public decimal OwnResourceAmount { get; set; }
+        /// <summary>Exige <see cref="SatFundSourceId"/>. Sin asignarlo no se envía.</summary>
+        public decimal? OwnResourceAmount { get; set; }
     }
 }

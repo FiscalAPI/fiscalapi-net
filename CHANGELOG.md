@@ -2,6 +2,12 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.602] - 2026-12-29
+
+### Cambios incompatibles (BREAKING)
+
+- `EmployeeData.TimePercentage` y `EmployerData.OwnResourceAmount` son `decimal?`: sin asignarlos no se envían. Antes viajaban en 0 y la API respondía 400 al crear o actualizar los datos de empleado (`Persons.Employee`) y de empleador (`Persons.Employer`). Deja de compilar el código que los lee como `decimal`: usa `TimePercentage ?? 0m` u `OwnResourceAmount ?? 0m`. Recompila los ensamblados que usan el SDK.
+
 ## [4.0.601] - 2026-12-29
 
 ### Cambios incompatibles (BREAKING)
