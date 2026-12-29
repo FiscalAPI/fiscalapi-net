@@ -9,7 +9,11 @@ namespace Fiscalapi.Models.ForeignTrade
         public decimal? CantidadAduana { get; set; }
         public string UnidadAduanaId { get; set; }
         public decimal? ValorUnitarioAduana { get; set; }
-        public decimal ValorDolares { get; set; }
+        /// <summary>
+        /// Valor de la mercancía en dólares, con hasta 4 decimales; 0 si no tiene valor. Obligatorio al timbrar; sin asignarlo
+        /// no se envía.
+        /// </summary>
+        public decimal? ValorDolares { get; set; }
         public List<DescripcionEspecifica> DescripcionesEspecificas { get; set; }
     }
 

@@ -13,9 +13,10 @@ namespace Fiscalapi.Models
         public DateTime InitialPaymentDate { get; set; }
         public DateTime FinalPaymentDate { get; set; }
         /// <summary>
-        /// Días pagados (NumDiasPagados): entero o con hasta 3 decimales, por ejemplo 15.5m.
+        /// Días pagados (NumDiasPagados), de 0.001 a 36160: entero o con hasta 3 decimales, por ejemplo 15.5m. Obligatorio al
+        /// timbrar; sin asignarlo no se envía.
         /// </summary>
-        public decimal DaysPaid { get; set; }
+        public decimal? DaysPaid { get; set; }
         public PayrollEarnings Earnings { get; set; }
         public List<PayrollDeduction> Deductions { get; set; }
         public List<PayrollDisability> Disabilities { get; set; }

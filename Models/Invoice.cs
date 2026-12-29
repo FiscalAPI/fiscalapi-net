@@ -33,8 +33,12 @@ namespace Fiscalapi.Models
         public Addendum Addendum { get; set; }
 
         // Nullable or optional properties in some invoices
-        [JsonConverter(typeof(DecimalJsonConverter))]
-        public decimal ExchangeRate { get; set; } = 1;
+        /// <summary>
+        /// Tipo de cambio. Obligatorio con una moneda distinta de MXN y XXX: el del día de la operación. Con MXN y XXX puede
+        /// omitirse. El SDK no supone un valor.
+        /// </summary>
+        [JsonConverter(typeof(NullableDecimalJsonConverter))]
+        public decimal? ExchangeRate { get; set; }
 
         public string PaymentConditions { get; set; }
         public string PacConfirmation { get; set; }
@@ -259,8 +263,12 @@ namespace Fiscalapi.Models
         public string PaymentFormCode { get; set; }
         public string CurrencyCode { get; set; }
 
-        [JsonConverter(typeof(DecimalJsonConverter))]
-        public decimal ExchangeRate { get; set; } = 1;
+        /// <summary>
+        /// Tipo de cambio de la moneda del pago a MXN. Obligatorio con una moneda distinta de MXN; con MXN puede omitirse. El
+        /// SDK no supone un valor.
+        /// </summary>
+        [JsonConverter(typeof(NullableDecimalJsonConverter))]
+        public decimal? ExchangeRate { get; set; }
 
         public decimal Amount { get; set; }
         public string OperationNumber { get; set; }

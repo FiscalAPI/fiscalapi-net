@@ -2,6 +2,28 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.601] - 2026-12-29
+
+### Cambios incompatibles (BREAKING)
+
+- Recompila los ensamblados que usan el SDK: cambia el tipo de las propiedades de los dos puntos siguientes, y uno compilado contra una versión anterior falla al asignarlas con `MissingMethodException`.
+- `Invoice.ExchangeRate` e `InvoicePayment.ExchangeRate` son `decimal?` y ya no valen 1 por omisión: sin asignarlos, no se envían. Una factura o un pago en `MXN` no cambia. Con otra moneda, asigna el tipo de cambio del día de la operación. Deja de compilar el código que los lee como `decimal`: usa `ExchangeRate ?? 1m` o `ExchangeRate.Value`.
+- `Payroll.DaysPaid` y `Mercancia.ValorDolares` son `decimal?`: sin asignarlos no se envían (se enviaban en 0) y la API responde la falla del campo; un 0 asignado sí se envía. Deja de compilar el código que los lee como `decimal`: usa `DaysPaid ?? 0m` o `DaysPaid.Value`.
+- API, crear factura (`POST /api/v4/invoices`) y calcular importes (`POST /api/v4/invoices/calculate`): con una moneda distinta de `MXN` y `XXX`, `ExchangeRate` es obligatorio; si falta, responde 400 de validación. En `USD` tampoco puede valer 1. Aplica al tipo de cambio de la factura, con `CurrencyCode`, y al del complemento de pago, con la moneda del pago. Con `MXN` y `XXX` puede omitirse. Para migrar, envía el tipo de cambio del día de la operación.
+- API, complemento de pago: los cuatro datos del comprobante SPEI (`PaymentTypeCode`, `Base64PaymentCertificate`, `PaymentOriginalString` y `SignatureValue` de `InvoicePayment`) van juntos o no van. Si llegan incompletos o no son válidos, la factura responde 400 de validación. `PaymentTypeCode` es `01` y solo se envía con `PaymentFormCode` `03` (transferencia electrónica de fondos); el certificado y el sello van en base64, y la cadena original, de 1 a 8,192 caracteres.
+- API, crear factura: al timbrar son obligatorios `Payroll.DaysPaid` (de 0.001 a 36160), `Curp` (18 caracteres, en mayúsculas) y `EmployeeNumber` del empleado (de 1 a 15 caracteres, sin `|`), `Mercancia.ValorDolares` de Comercio Exterior (0 si no tiene valor) y, con `RegistroISTMOId`, `UbicacionPoloOrigenId` y `UbicacionPoloDestinoId` de Carta Porte (`01` a `06`), que sin él no se envían. Si uno falta o no es válido, responde 400 de validación en el campo, antes de llegar al PAC. Calcular importes no los exige.
+- API, crear ticket (`POST /api/v4/tickets`): en `USD`, `ExchangeRate` no puede valer 1; responde 400 de validación.
+- API, crear solicitud de descarga masiva (`POST /api/v4/download-requests`): un rechazo definitivo del SAT (códigos 301, 302, 303, 304, 305, 5001, 5002 y 5005) responde 409 y no 502; `data` trae `satStatusCode` y `satMessage`. Repetir la misma solicitud da el mismo resultado. Los demás rechazos y la falta de respuesta del SAT siguen en 502. Para migrar, no reintentes el 409 y corrige la causa que indica `satMessage`.
+- API, consultas `GET /api/v4/<recurso>/load`: con grupos expandidos, la respuesta trae como máximo 10,000 filas; el total y los resúmenes cuentan todas. Responde 400 de validación si, con grupos expandidos, `select` pide un campo que contiene a otro de los grupos o los resúmenes (o al revés), y si, sin grupos expandidos, los resúmenes piden más de 32 valores. Para migrar, pide en `select` los mismos campos con los que agrupas y resumes, o menos resúmenes por petición.
+
+### Agregado
+
+- `NullableDecimalJsonConverter`: el formato de `DecimalJsonConverter` para un `decimal?`; un `null` se lee como `null` y no como 0.
+
+### Documentación
+
+- El ejemplo de Comercio Exterior del README usa un tipo de cambio vigente y sus importes en dólares corresponden a él.
+
 ## [4.0.498] - 2026-12-24
 
 ### Agregado

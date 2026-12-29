@@ -77,9 +77,9 @@ public class PayrollAndInvoiceConsistencyTests
     }
 
     [Fact]
-    public void Payroll_DaysPaid_IsDecimal()
+    public void Payroll_DaysPaid_IsNullableDecimal()
     {
-        Assert.Equal(typeof(decimal), typeof(Payroll).GetProperty(nameof(Payroll.DaysPaid))!.PropertyType);
+        Assert.Equal(typeof(decimal?), typeof(Payroll).GetProperty(nameof(Payroll.DaysPaid))!.PropertyType);
     }
 
     [Fact]
