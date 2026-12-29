@@ -2,6 +2,22 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [Sin publicar]
+
+### Cambios incompatibles (BREAKING)
+
+- `Invoice.ExchangeRate` e `InvoicePayment.ExchangeRate` son `decimal?` y ya no valen 1 por omisión: sin asignarlos, no se envían. Una factura o un pago en `MXN` no cambia. Con otra moneda, asigna el tipo de cambio del día de la operación. Deja de compilar el código que los lee como `decimal`: usa `ExchangeRate ?? 1m` o `ExchangeRate.Value`.
+- API, crear factura (`POST /api/v4/invoices`) y calcular importes (`POST /api/v4/invoices/calculate`): con una moneda distinta de `MXN` y `XXX`, `ExchangeRate` es obligatorio; si falta, responde 400 de validación. En `USD` tampoco puede valer 1. Aplica al tipo de cambio de la factura, con `CurrencyCode`, y al del complemento de pago, con la moneda del pago. Con `MXN` y `XXX` puede omitirse. Para migrar, envía el tipo de cambio del día de la operación.
+- API, complemento de pago: los cuatro datos del comprobante SPEI (`PaymentTypeCode`, `Base64PaymentCertificate`, `PaymentOriginalString` y `SignatureValue` de `InvoicePayment`) van juntos o no van. Si llegan incompletos o no son válidos, la factura responde 400 de validación. `PaymentTypeCode` es `01`; el certificado y el sello van en base64, y la cadena original, de 1 a 8,192 caracteres.
+
+### Agregado
+
+- `NullableDecimalJsonConverter`: el formato de `DecimalJsonConverter` para un `decimal?`; un `null` se lee como `null` y no como 0.
+
+### Documentación
+
+- El ejemplo de Comercio Exterior del README usa un tipo de cambio vigente y sus importes en dólares corresponden a él.
+
 ## [4.0.498] - 2026-12-24
 
 ### Agregado

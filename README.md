@@ -475,7 +475,7 @@ var invoice = new Invoice
             ClaveDePedimentoId = "A1",
             CertificadoOrigen = 0,
             IncotermId = "FOB",
-            TipoCambioUSD = 17.4948m,
+            TipoCambioUSD = 19.9072m,
             Emisor = new Fiscalapi.Models.ForeignTrade.Emisor
             {
                 Domicilio = new Fiscalapi.Models.ForeignTrade.EmisorDomicilio
@@ -508,8 +508,8 @@ var invoice = new Invoice
                     FraccionArancelariaId = "2402200100",
                     CantidadAduana = 2.00m,
                     UnidadAduanaId = "01",
-                    ValorUnitarioAduana = 11.74m,
-                    ValorDolares = 23.47m
+                    ValorUnitarioAduana = 10.05m,
+                    ValorDolares = 20.09m
                 }
             }
         }
