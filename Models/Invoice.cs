@@ -1,12 +1,16 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using Fiscalapi.Common;
 
 namespace Fiscalapi.Models
 {
     public class Invoice : BaseDto
     {
+        private string _paymentMethodCode;
+        private bool _paymentMethodCodeAssigned;
+
         public string VersionCode { get; set; } = "4.0";
         public string Series { get; set; }
         public string Number { get; set; }
@@ -42,7 +46,21 @@ namespace Fiscalapi.Models
 
         public string PaymentConditions { get; set; }
         public string PacConfirmation { get; set; }
-        public string PaymentMethodCode { get; set; } = "PUE";
+
+        /// <summary>
+        /// Método de pago, del catálogo c_MetodoPago del SAT. Sin asignarlo vale PUE, salvo en los comprobantes de pago (P) y
+        /// de traslado (T): el SAT no lo admite en ellos y no se envía. Un null asignado tampoco se envía.
+        /// </summary>
+        public string PaymentMethodCode
+        {
+            get => _paymentMethodCodeAssigned ? _paymentMethodCode : TypeCode == "P" || TypeCode == "T" ? null : "PUE";
+            set
+            {
+                _paymentMethodCode = value;
+                _paymentMethodCodeAssigned = true;
+            }
+        }
+
         public decimal Subtotal { get; set; }
         public decimal Discount { get; set; }
         public decimal Total { get; set; }
@@ -104,7 +122,6 @@ namespace Fiscalapi.Models
         public string Uuid { get; set; }
 
         public List<InvoiceResponse> Responses { get; set; }
-        public List<InvoicePayment> Payments { get; set; }
         public Complement Complement { get; set; }
     }
 
@@ -291,6 +308,7 @@ namespace Fiscalapi.Models
         public string Number { get; set; }
         public string CurrencyCode { get; set; }
         public int PartialityNumber { get; set; }
+        /// <summary>Subtotal de la factura pagada.</summary>
         public decimal SubTotal { get; set; }
         public decimal PreviousBalance { get; set; }
         public decimal PaymentAmount { get; set; }
@@ -299,7 +317,18 @@ namespace Fiscalapi.Models
 
         [JsonConverter(typeof(DecimalJsonConverter))]
         public decimal Equivalence { get; set; } = 1;
-        public decimal Subtotal { get; set; }
+
+        /// <summary>El mismo valor que <see cref="SubTotal"/>, que es el que se envía.</summary>
+        [Obsolete("Usa SubTotal.")]
+        public decimal Subtotal
+        {
+            get => SubTotal;
+            set => SubTotal = value;
+        }
+
+        /// <summary>Newtonsoft.Json lo consulta para no enviar el subtotal dos veces; al leer se aceptan los dos nombres.</summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public bool ShouldSerializeSubtotal() => false;
 
         public decimal ExchangeRate { get; set; }
         public List<PaidInvoiceTax> PaidInvoiceTaxes { get; set; }
