@@ -2,6 +2,17 @@
 
 Cambios del SDK y notas de comportamiento del API de FiscalAPI que afectan a quien usa el SDK.
 
+## [4.0.603] - 2026-12-29
+
+### Cambios incompatibles (BREAKING)
+
+- Se retira `Invoice.Payments`: la API no lee pagos en la raíz de la factura y responde 400 a una factura de pago que no trae `Complement.Payment`. Asigna el pago a `Complement.Payment`, del mismo tipo (`InvoicePayment`).
+
+### Correcciones
+
+- `Invoice.PaymentMethodCode`: sin asignarlo ya no se envía en las facturas de pago (`TypeCode = "P"`) ni en las de traslado (`"T"`), donde el SAT no lo admite. En las demás sigue valiendo `PUE`. Un valor asignado se envía tal cual y un `null` asignado no se envía, como antes; ya no hace falta asignarlo en un pago. Al leer una factura de pago o de traslado, la propiedad es `null`, como responde la API; antes decía `PUE`.
+- `PaidInvoice` envía un solo subtotal, `SubTotal`. Antes enviaba también `Subtotal`, y al asignar solo `SubTotal` la API recibía 0. `Subtotal` queda obsoleto: conserva el mismo valor que `SubTotal` y el código que lo usa compila con una advertencia. Si asignas los dos con valores distintos, vale el último asignado.
+
 ## [4.0.602] - 2026-12-29
 
 ### Cambios incompatibles (BREAKING)
